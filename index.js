@@ -30,8 +30,8 @@ const allowUnsignedLocal = ["development", "test"].includes(process.env.NODE_ENV
 if (!APP_SECRET && !allowUnsignedLocal) throw new Error("APP_SECRET es obligatorio; solo desarrollo/pruebas pueden usar ALLOW_UNSIGNED_WEBHOOKS=true");
 
 // Derivación a Ventas / Cuentas Corrientes
-const VENTAS_NUMBER_E164 = process.env.VENTAS_NUMBER_E164;
-const VENTAS_NUMBER_PLAIN = VENTAS_NUMBER_E164.replace(/\+/g, "");
+const GIANELLA_NUMBER_E164 = process.env.GIANELLA_NUMBER_E164?.trim() || "+5493454178310";
+const GIANELLA_NUMBER_PLAIN = GIANELLA_NUMBER_E164.replace(/\+/g, "");
 const HILDA_NUMBER_E164 = process.env.HILDA_NUMBER_E164;
 const HILDA_NUMBER_PLAIN = HILDA_NUMBER_E164.replace(/\+/g, "");
 
@@ -230,9 +230,16 @@ async function sendMessage(to, payload) {
 async function sendText(to, text) { return sendMessage(to, { type: "text", text: { body: text } }); }
 
 async function sendQuickReplyContactos(to) {
-   const bodyText = [
+  const bodyText = [
     "🙏 ¡Gracias por tu mensaje!",
-    "Este número no es atendido. Para consultas, pedidos o cuentas corrientes, elegí una opción."
+    "Este número no es atendido.",
+    "",
+    "Horario de atención de NIMAT",
+    "Lunes a viernes de 7:30 a 16:00",
+    "Sábados de 8:00 a 12:30",
+    "Teléfono fijo: (0345) 427-3333",
+    "",
+    "Para consultas, pedidos o cuentas corrientes, elegí una opción."
   ].join("\n");
   const footerText = "El equipo de NIMAT";
   return sendMessage(to, {
@@ -244,7 +251,7 @@ async function sendQuickReplyContactos(to) {
       action: {
         buttons: [
           { type: "reply", reply: { id: "CONTACTAR_VENTAS", title: "Hablar con Ventas" } },
-          { type: "reply", reply: { id: "CONTACTAR_HILDA", title: "Hablar con Hilda" } }
+          { type: "reply", reply: { id: "CONTACTAR_HILDA", title: "Cuentas Corrientes" } }
         ],
       },
     },
@@ -255,21 +262,18 @@ async function sendDerivacion(to) {
   await sendMessage(to, {
     type: "contacts",
     contacts: [{
-      name: { 
-        formatted_name: "NIMAT - Veronica Severo",
-        first_name: 'Verónica',
-        last_name: 'Severo',
-        middle_name: '',
-        suffix: '',
-        prefix: '' 
-       },
-      phones: [{ phone: VENTAS_NUMBER_E164, type: "WORK", wa_id: VENTAS_NUMBER_PLAIN }]
+      name: {
+        formatted_name: "NIMAT - Gianella Pezzelatto",
+        first_name: "Gianella",
+        last_name: "Pezzelatto"
+      },
+      phones: [{ phone: GIANELLA_NUMBER_E164, type: "WORK", wa_id: GIANELLA_NUMBER_PLAIN }]
     }],
   });
   const texto = [
-    "Te derivo con nuestro equipo de Ventas:",
-    `➡️ wa.me/${VENTAS_NUMBER_PLAIN}`,
-    `También podés agendar este contacto: ${VENTAS_NUMBER_E164}`
+    "Te derivo con Gianella, de Ventas:",
+    `➡️ https://wa.me/${GIANELLA_NUMBER_PLAIN}`,
+    `También podés agendar este contacto: ${GIANELLA_NUMBER_E164}`
   ].join("\n");
   await sendText(to, texto);
   diskLog("action", { action: "derivacion_enviada", to });

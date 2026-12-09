@@ -10,7 +10,8 @@ Servicio Express para `GET` y `POST /whatsapp/webhook`. Conserva la verificació
 | `APP_SECRET` | Secreto de la aplicación Meta para verificar `X-Hub-Signature-256`. Obligatorio por defecto y siempre en producción. |
 | `ALLOW_UNSIGNED_WEBHOOKS` | Solo para pruebas locales sin firma: `true` junto con `NODE_ENV=development` o `test`. Nunca configurar en Render. |
 | `WHATSAPP_TOKEN`, `WABA_PHONE_ID` | Envío de respuestas automáticas por Graph API. |
-| `VENTAS_NUMBER_E164`, `HILDA_NUMBER_E164` | Contactos usados en las derivaciones existentes. |
+| `GIANELLA_NUMBER_E164` | Opcional. Permite cambiar el WhatsApp de Gianella Pezzelatto para Ventas. Por defecto, `+5493454178310`. |
+| `HILDA_NUMBER_E164` | WhatsApp de Hilda para la derivación de Cuentas Corrientes. |
 | `WEP_HABILITAR` | `false` por defecto: solo registra estados en JSONL y no llama a WEP, aunque haya URL. Cambiar a `true` cuando el endpoint WEP esté publicado y probado. |
 | `WEP_STATUS_URL` | URL **HTTPS** del endpoint de WEP, definida por el equipo de WEP. Obligatoria cuando `WEP_HABILITAR=true`. |
 | `WEP_STATUS_TOKEN` | Token Bearer servidor a servidor. Obligatorio cuando `WEP_HABILITAR=true`. |
